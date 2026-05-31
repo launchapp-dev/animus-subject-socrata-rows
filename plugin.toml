@@ -1,0 +1,115 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-socrata-rows"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Socrata Open Data API rows subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-socrata-rows"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "socrata.row/list",
+  "socrata.row/get",
+  "socrata.row/schema",
+  "health/check",
+]
+subject_kinds = ["socrata.row"]
+
+[[env]]
+key = "SOCRATA_DOMAIN"
+description = "Socrata domain. Defaults to data.cityofnewyork.us."
+required = false
+
+[[env]]
+key = "SOCRATA_DATASET_ID"
+description = "Socrata dataset identifier. Defaults to erm2-nwe9."
+required = false
+
+[[env]]
+key = "SOCRATA_APP_TOKEN"
+description = "Optional Socrata application token for higher rate limits."
+required = false
+sensitive = true
+
+[[env]]
+key = "SOCRATA_SELECT"
+description = "Optional SoQL $select field list."
+required = false
+
+[[env]]
+key = "SOCRATA_WHERE"
+description = "Optional SoQL $where expression."
+required = false
+
+[[env]]
+key = "SOCRATA_ORDER"
+description = "Optional SoQL $order expression. Defaults to created_date DESC."
+required = false
+
+[[env]]
+key = "SOCRATA_Q"
+description = "Optional server-side Socrata full-text $q query."
+required = false
+
+[[env]]
+key = "SOCRATA_QUERY"
+description = "Optional local text query applied to returned row values."
+required = false
+
+[[env]]
+key = "SOCRATA_LIMIT"
+description = "Optional list page size from 1 to 10000. Defaults to 100."
+required = false
+
+[[env]]
+key = "SOCRATA_ID_FIELD"
+description = "Row field used as stable subject id. Defaults to unique_key."
+required = false
+
+[[env]]
+key = "SOCRATA_TITLE_FIELD"
+description = "Row field used as subject title. Defaults to complaint_type."
+required = false
+
+[[env]]
+key = "SOCRATA_SUBTITLE_FIELD"
+description = "Optional row field appended to subject title. Defaults to descriptor."
+required = false
+
+[[env]]
+key = "SOCRATA_CREATED_FIELD"
+description = "Row field used as created_at. Defaults to created_date."
+required = false
+
+[[env]]
+key = "SOCRATA_UPDATED_FIELD"
+description = "Row field used as updated_at. Defaults to created_date."
+required = false
+
+[[env]]
+key = "SOCRATA_STATUS_FIELD"
+description = "Row field used for native/status mapping. Defaults to status."
+required = false
+
+[[env]]
+key = "SOCRATA_ASSIGNEE_FIELD"
+description = "Optional row field used as assignee."
+required = false
+
+[[env]]
+key = "SOCRATA_URL_FIELD"
+description = "Optional row field used as subject URL."
+required = false
+
+[[env]]
+key = "SOCRATA_LABEL_FIELDS"
+description = "Comma-separated row fields converted to labels. Defaults to agency,complaint_type,borough,status."
+required = false
